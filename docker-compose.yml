@@ -1,0 +1,21 @@
+services:
+  velxio:
+    image: ghcr.io/davidmonterocrespo24/velxio@sha256:5d673722f66cf2c5c8cef1fe4a04421a7d88fd863a7a266f8661ff269b3b3bc5  # version fijada (master 2026-10-24)
+    container_name: velxio
+    environment:
+      - VELXIO_NEWS=off
+    restart: unless-stopped
+    expose:
+      - "80"
+
+  velxio-proxy:
+    image: nginx:alpine
+    container_name: velxio-proxy
+    restart: unless-stopped
+    volumes:
+      - ./nginx/velxio-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/noc-bridge.js:/usr/share/nginx/noc/noc-bridge.js:ro
+    ports:
+      - "3080:80"
+    depends_on:
+      - velxio
