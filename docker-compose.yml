@@ -16,6 +16,6 @@ services:
       - ./nginx/velxio-proxy.conf:/etc/nginx/conf.d/default.conf:ro
       - ./nginx/noc-bridge.js:/usr/share/nginx/noc/noc-bridge.js:ro
     ports:
-      - "3080:80"
+      - "127.0.0.1:3080:80"
     depends_on:
       - velxio
